@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Новогодняя ёлка пожеланий 🎄</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: hidden; }
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: linear-gradient(180deg, #0a0e27 0%, #1a1446 40%, #2a1a4a 100%);
+  background-attachment: fixed;
+  min-height: 100vh; color: #fff; position: relative;
+}
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 60% 70%, #fff, transparent),
+    radial-gradient(2px 2px at 80% 10%, #ffe, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 90% 50%, #fff, transparent),
+    radial-gradient(1px 1px at 10% 90%, #fff, transparent);
+  background-size: 200% 200%;
+  animation: twinkle 8s ease-in-out infinite alternate;
+  pointer-events: none; z-index: 0; opacity: 0.6;
+}
+@keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.8; } }
+
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.snowflake {
+  position: absolute; top: -10vh; color: #fff;
+  text-shadow: 0 0 6px rgba(200, 230, 255, 0.9);
+  animation: fall linear infinite; user-select: none; will-change: transform;
+}
+@keyframes fall {
+  0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+  50%  { transform: translateY(50vh) translateX(25px) rotate(180deg); }
+  100% { transform: translateY(110vh) translateX(-15px) rotate(360deg); }
+}
+
+.app { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+.hero { text-align: center; margin-bottom: 20px; animation: fadeInDown 0.8s ease-out; }
+.hero h1 {
+  font-size: clamp(24px, 4.5vw, 40px); font-weight: 800;
+  background: linear-gradient(90deg, #ffd700, #fff8dc, #ffd700);
+  background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+  animation: shine 3s linear infinite; margin-bottom: 8px; letter-spacing: 0.5px;
+}
+@keyframes shine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+.subtitle { color: #b8b8d8; font-size: 15px; }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+.tree-stage { display: flex; justify-content: center; margin-bottom: 10px; position: relative; }
+.tree-container { position: relative; width: 100%; max-width: 480px; aspect-ratio: 4 / 5; margin: 0 auto; }
+.tree-svg { position: relative; z-index: 50; width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 25px rgba(100, 200, 100, 0.25)); }
+
+.star-glow { animation: starPulse 2s ease-in-out infinite; transform-origin: center; }
+@keyframes starPulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
+.ornament { animation: ornamentTwinkle 3s ease-in-out infinite; transform-origin: center; }
+@keyframes ornamentTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.75; } }
+.tree-light { animation: lightTwinkle 2s ease-in-out infinite; filter: drop-shadow(0 0 4px #fff8b0); }
+@keyframes lightTwinkle { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
+
+.orbit-wish { position: absolute; top: 0; left: 0; cursor: pointer; will-change: transform; transition: none; user-select: none; }
+.orbit-wish-inner {
+  display: inline-flex; flex-direction: column; gap: 2px; padding: 6px 12px; border-radius: 50px;
+  background: linear-gradient(135deg, rgba(30, 40, 100, 0.92), rgba(15, 20, 60, 0.92));
+  border: 1.5px solid #ffd700;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.55), 0 0 30px rgba(255, 215, 0, 0.2);
+  transition: transform 0.25s, box-shadow 0.25s; white-space: nowrap; backdrop-filter: blur(4px);
+}
+.orbit-wish:hover .orbit-wish-inner { transform: scale(1.18); box-shadow: 0 0 22px rgba(255, 215, 0, 0.95), 0 0 45px rgba(255, 215, 0, 0.4); }
+.orbit-wish-inner .ow-row { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #ffd700; }
+.orbit-wish-inner .ow-emoji { font-size: 14px; }
+.orbit-wish-inner .ow-text { font-size: 11px; color: #e8e8ff; opacity: 0.9; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+.orbit-wish.fresh .orbit-wish-inner { animation: wishSpawn 1.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes wishSpawn {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.25); opacity: 1; box-shadow: 0 0 40px rgba(255, 215, 0, 1); }
+  100% { transform: scale(1); }
+}
+
+.wish-form {
+  background: linear-gradient(180deg, rgba(30, 40, 100, 0.85), rgba(15, 20, 60, 0.85));
+  border: 2px solid rgba(255, 215, 0, 0.5); border-radius: 20px; padding: 22px;
+  backdrop-filter: blur(10px); box-shadow: 0 0 40px rgba(255, 215, 0, 0.15), inset 0 0 25px rgba(0, 0, 0, 0.3);
+  margin-bottom: 25px; animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12px; color: #ffd700; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+.field input, .field textarea {
+  background: rgba(0, 0, 0, 0.35); border: 2px solid #3a4a8a; border-radius: 12px; padding: 12px 14px;
+  color: #fff; font-size: 15px; font-family: inherit; transition: all 0.25s; resize: vertical; width: 100%;
+}
+.field input::placeholder, .field textarea::placeholder { color: #6a7aa8; }
+.field input:focus, .field textarea:focus {
+  outline: none; border-color: #ffd700;
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.15), 0 0 20px rgba(255, 215, 0, 0.3);
+  background: rgba(0, 0, 0, 0.5);
+}
+.field textarea { min-height: 80px; }
+.char-counter { text-align: right; font-size: 12px; color: #8a8ab8; }
+.char-counter.warn { color: #ffb347; }
+.char-counter.danger { color: #ff6b6b; }
+.form-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+.form-message { flex: 1; min-width: 200px; font-size: 14px; padding: 8px 12px; border-radius: 10px; opacity: 0; transition: all 0.3s; }
+.form-message.show { opacity: 1; }
+.form-message.error { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ffcccc; }
+.form-message.success { background: rgba(34, 197, 94, 0.2); border: 1px solid #22c55e; color: #ccffdd; }
+
+.submit-btn {
+  background: linear-gradient(135deg, #ffd700, #ff9500); border: none; color: #1a1446;
+  padding: 13px 30px; border-radius: 50px; font-size: 15px; font-weight: 800; cursor: pointer;
+  transition: all 0.25s; font-family: inherit; box-shadow: 0 4px 20px rgba(255, 180, 0, 0.4);
+}
+.submit-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 30px rgba(255, 180, 0, 0.7); }
+.submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.stats-bar {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 18px;
+  background: rgba(255, 215, 0, 0.08); border: 1px solid rgba(255, 215, 0, 0.25);
+  border-radius: 50px; margin-bottom: 20px; font-size: 14px; color: #d8d8f0; flex-wrap: wrap; gap: 10px;
+}
+.stats-bar b { color: #ffd700; font-size: 16px; }
+
+.wishes { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.wish-card {
+  background: linear-gradient(145deg, rgba(45, 55, 120, 0.8), rgba(25, 30, 80, 0.8));
+  border: 1.5px solid rgba(255, 215, 0, 0.35); border-radius: 16px; padding: 18px; position: relative;
+  transition: all 0.3s; backdrop-filter: blur(6px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: cardIn 0.5s ease-out both; overflow: hidden;
+}
+.wish-card:hover { transform: translateY(-4px); border-color: #ffd700; box-shadow: 0 10px 35px rgba(255, 215, 0, 0.25); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.wish-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 10px; }
+.wish-author { display: flex; flex-direction: column; gap: 3px; }
+.wish-name { font-size: 16px; font-weight: 700; color: #ffd700; }
+.wish-city { font-size: 12px; color: #9aaaf0; }
+.wish-time { font-size: 11px; color: #7a85b8; white-space: nowrap; }
+.wish-text { font-size: 15px; line-height: 1.5; color: #eaeaf8; word-break: break-word; }
+.wish-decor { position: absolute; bottom: 8px; right: 10px; font-size: 22px; opacity: 0.35; pointer-events: none; }
+.empty { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: #9aaaf0; font-size: 15px; }
+.empty .big { font-size: 48px; margin-bottom: 15px; display: block; }
+
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; animation: fadeIn 0.25s; }
+.modal.hidden { display: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-content {
+  background: linear-gradient(180deg, #1e3a8a, #0f1e5e); border: 3px solid #ffd700; border-radius: 20px;
+  padding: 30px 35px; position: relative; max-width: 500px; width: 100%;
+  box-shadow: 0 0 50px rgba(255, 215, 0, 0.5); animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-close { position: absolute; top: 10px; right: 15px; background: none; border: none; color: #ffd700; font-size: 30px; cursor: pointer; line-height: 1; font-family: inherit; }
+.modal-close:hover { color: #fff; }
+.modal-emoji { font-size: 44px; text-align: center; margin-bottom: 10px; }
+.modal-name { font-size: 22px; font-weight: 700; color: #ffd700; text-align: center; }
+.modal-city { font-size: 14px; color: #9aaaf0; text-align: center; margin-bottom: 15px; }
+.modal-text { font-size: 17px; line-height: 1.5; color: #eaeaf8; white-space: pre-wrap; word-break: break-word; }
+
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; padding: 14px 26px; border-radius: 50px;
+  font-weight: 600; box-shadow: 0 8px 30px rgba(34, 197, 94, 0.5); z-index: 1100; opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; max-width: 90vw; text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.error { background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 8px 30px rgba(239, 68, 68, 0.5); }
+
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 22px; }
+  .submit-btn { width: 100%; }
+  .wishes { grid-template-columns: 1fr; }
+  .orbit-wish-inner { padding: 4px 9px; }
+  .orbit-wish-inner .ow-row { font-size: 10px; }
+  .orbit-wish-inner .ow-text { font-size: 9px; max-width: 90px; }
+  .orbit-wish-inner .ow-emoji { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div class="app">
+  <header class="hero">
+    <h1>🎄 Новогодняя ёлка пожеланий 🎄</h1>
+    <p class="subtitle">Напиши пожелание — и оно полетит вокруг ёлки!</p>
+  </header>
+
+  <div class="tree-stage">
+    <div class="tree-container" id="treeContainer">
+      <svg class="tree-svg" id="treeSvg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="treeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d8a3e"/><stop offset="55%" stop-color="#1a6b2a"/><stop offset="100%" stop-color="#0d4a1a"/>
+          </linearGradient>
+          <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3a1e08"/><stop offset="50%" stop-color="#5a3010"/><stop offset="100%" stop-color="#3a1e08"/>
+          </linearGradient>
+          <radialGradient id="starGlow">
+            <stop offset="0%" stop-color="#fff8b0" stop-opacity="1"/><stop offset="40%" stop-color="#ffd700" stop-opacity="0.6"/><stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="ornamentGlow">
+            <stop offset="0%" stop-color="white" stop-opacity="0.8"/><stop offset="100%" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="200" cy="480" rx="180" ry="22" fill="#e8f4f8" opacity="0.85"/>
+        <ellipse cx="200" cy="485" rx="150" ry="15" fill="#fff" opacity="0.6"/>
+        <rect x="180" y="420" width="40" height="55" fill="url(#trunkGrad)"/>
+        <rect x="180" y="420" width="12" height="55" fill="#7a4a1a" opacity="0.5"/>
+
+        <polygon points="200,240 60,420 340,420" fill="url(#treeGrad)"/>
+        <polygon points="200,240 60,420 200,420" fill="rgba(255,255,255,0.06)"/>
+        <ellipse cx="120" cy="418" rx="55" ry="6" fill="#fff" opacity="0.75"/>
+        <ellipse cx="280" cy="418" rx="55" ry="6" fill="#fff" opacity="0.75"/>
+
+        <polygon points="200,140 90,320 310,320" fill="url(#treeGrad)"/>
+        <polygon points="200,140 90,320 200,320" fill="rgba(255,255,255,0.06)"/>
+        <ellipse cx="145" cy="318" rx="45" ry="5" fill="#fff" opacity="0.75"/>
+        <ellipse cx="255" cy="318" rx="45" ry="5" fill="#fff" opacity="0.75"/>
+
+        <polygon points="200,60 130,220 270,220" fill="url(#treeGrad)"/>
+        <polygon points="200,60 130,220 200,220" fill="rgba(255,255,255,0.06)"/>
+        <ellipse cx="165" cy="218" rx="30" ry="4" fill="#fff" opacity="0.75"/>
+        <ellipse cx="235" cy="218" rx="30" ry="4" fill="#fff" opacity="0.75"/>
+
+        <g id="lights"></g>
+
+        <g transform="translate(200, 40)">
+          <circle r="42" fill="url(#starGlow)" class="star-glow"/>
+          <polygon points="0,-25 7,-8 25,-8 10,3 16,22 0,11 -16,22 -10,3 -25,-8 -7,-8" fill="#ffd700" stroke="#ff9500" stroke-width="1.5"/>
+          <polygon points="0,-20 5,-6 20,-6 8,2 13,18 0,9 -13,18 -8,2 -20,-6 -5,-6" fill="#fff8b0" opacity="0.55"/>
+        </g>
+
+        <g id="ornaments"></g>
+      </svg>
+    </div>
+  </div>
+
+  <form class="wish-form" id="wishForm" novalidate>
+    <div class="form-row">
+      <div class="field">
+        <label for="city">Город</label>
+        <input id="city" name="city" type="text" maxlength="50" placeholder="Например, Москва">
+      </div>
+      <div class="field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" maxlength="40" placeholder="Как тебя зовут?">
+      </div>
+    </div>
+    <div class="field">
+      <label for="wish">Пожелание</label>
+      <textarea id="wish" name="wish" maxlength="500" placeholder="Пусть в новом году..."></textarea>
+      <div class="char-counter" id="charCounter"><span id="charCount">0</span> / 500</div>
+    </div>
+    <div class="form-footer">
+      <div class="form-message" id="formMessage"></div>
+      <button type="submit" class="submit-btn" id="submitBtn">✨ Отправить пожелание</button>
+    </div>
+  </form>
+
+  <div class="stats-bar">
+    <span>💫 Всего пожеланий: <b id="totalCount">0</b></span>
+    <span id="modeIndicator">🔄 Подключение к базе...</span>
+  </div>
+
+  <div class="wishes" id="wishes"></div>
+</div>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<script>
+/* Ваши ключи Firebase уже вставлены */
+const firebaseConfig = {
+  apiKey: "AIzaSyA4FDXXdUcQIoM16a7A379ih59wlQNf8DU",
+  authDomain: "newyear-wishes-97f13.firebaseapp.com",
+  databaseURL: "https://newyear-wishes-97f13-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "newyear-wishes-97f13",
+  storageBucket: "newyear-wishes-97f13.firebasestorage.app",
+  messagingSenderId: "646134198015",
+  appId: "1:646134198015:web:852716ea910581875e66ca"
+};
+
+/* ЦЕНЗУРА */
+const HOMOGLYPHS = {
+  'a':'а','e':'е','o':'о','p':'р','c':'с','y':'у','x':'х','k':'к',
+  'm':'м','t':'т','h':'н','b':'в','u':'у','i':'и','l':'л',
+  '0':'о','1':'и','3':'е','4':'ч','5':'с','6':'б','7':'т','8':'в','9':'г',
+  '@':'а','$':'с','!':'и','|':'и'
+};
+const BAD_PATTERNS = [
+  /пизд/, /хуй/, /ху[яюейёи]/, /хули/, /хуяк/,
+  /бля[тднкб]/, /мудак/, /мудач/, /мудил/, /мудо/,
+  /говн/, /дерьм/, /мраз/, /гандон/, /гондон/, /залуп/,
+  /долбо[её]б/, /у[её]б/, /пидор/, /пидар/, /пидр/, /педик/,
+  /дроч/, /манда/, /влагалищ/, /сучк/, /сучон/, /гнид/,
+  /еба[тлнш]?/, /еб[уи]/, /ебёт/,
+  /на[её]б/, /за[её]б/, /отъ?[её]б/, /подъ?[её]б/, /разъ?[её]б/,
+  /про[её]б/, /съ?[её]б/, /пере[её]б/, /до[её]б/, /по[её]б/,
+  /охуе/, /ахуе/, /охуи/, /охуя/, /хуесос/, /хуёсос/, /мудозвон/
+];
+function normalize(text) {
+  let t = String(text).toLowerCase();
+  for (const [from, to] of Object.entries(HOMOGLYPHS)) t = t.split(from).join(to);
+  return t;
+}
+function stripToLetters(text) { return text.replace(/[^а-яё]/g, ''); }
+function hasBad(text) {
+  const norm = normalize(text), stripped = stripToLetters(norm);
+  for (const pat of BAD_PATTERNS) if (pat.test(norm) || pat.test(stripped)) return true;
+  return false;
+}
+function censorField(text) {
+  const trimmed = text.trim();
+  if (!hasBad(trimmed)) return { ok: true, text: trimmed, censored: false };
+  const parts = trimmed.split(/(\s+)/);
+  let censored = false;
+  const result = parts.map(p => {
+    if (/^\s+$/.test(p)) return p;
+    if (hasBad(p)) { censored = true; return '***'; }
+    return p;
+  }).join('');
+  if (!censored) return { ok: false, text: '***', censored: true };
+  return { ok: true, text: result, censored: true };
+}
+
+/* FIREBASE И LOCALSTORAGE */
+const STORAGE_KEY = 'newyear_wishes_v2';
+let db = null, wishesRef = null;
+let useFirebase = false;
+let cachedWishes = [];
+
+function initFirebase() {
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    wishesRef = db.ref('wishes');
+    useFirebase = true;
+
+    document.getElementById('modeIndicator').textContent = '🌐 Общая база (онлайн)';
+
+    wishesRef.on('value', (snap) => {
+      const data = snap.val() || {};
+      const list = Object.entries(data)
+        .map(([id, val]) => ({ id, ...val }))
+        .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      cachedWishes = list;
+      renderList();
+    }, (err) => {
+      console.error(err);
+      document.getElementById('modeIndicator').textContent = '⚠️ Ошибка базы: ' + err.message;
+      cachedWishes = loadWishesLocal();
+      renderList();
+    });
+  } catch (e) {
+    console.error(e);
+    document.getElementById('modeIndicator').textContent = '💾 Локальный режим';
+    cachedWishes = loadWishesLocal();
+    renderList();
+  }
+}
+
+function loadWishesLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function saveWishesLocal(list) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+}
+function addWish(wishObj) {
+  if (useFirebase && wishesRef) {
+    wishesRef.push(wishObj);
+  } else {
+    const list = loadWishesLocal();
+    list.unshift(wishObj);
+    if (list.length > 500) list.length = 500;
+    saveWishesLocal(list);
+    cachedWishes = list;
+    renderList();
+  }
+}
+
+/* УКРАШЕНИЯ ЁЛКИ */
+function buildTreeDecor() {
+  const ornaments = document.getElementById('ornaments');
+  const lights = document.getElementById('lights');
+  const tiers = [
+    { apexY: 60,  baseY: 220, baseHalf: 70  },
+    { apexY: 140, baseY: 320, baseHalf: 110 },
+    { apexY: 240, baseY: 420, baseHalf: 140 },
+  ];
+  let lightsHtml = '';
+  for (let i = 0; i < 55; i++) {
+    const tier = tiers[Math.floor(Math.random() * tiers.length)];
+    const y = tier.apexY + (tier.baseY - tier.apexY) * (0.15 + Math.random() * 0.8);
+    const halfW = ((y - tier.apexY) / (tier.baseY - tier.apexY)) * tier.baseHalf;
+    const x = 200 + (Math.random() - 0.5) * 2 * halfW * 0.85;
+    const r = 1.4 + Math.random() * 1.6;
+    const delay = (Math.random() * 3).toFixed(2);
+    const dur = (1.5 + Math.random() * 1.5).toFixed(2);
+    lightsHtml += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#fff8b0" class="tree-light" style="animation-delay:${delay}s;animation-duration:${dur}s"/>`;
+  }
+  lights.innerHTML = lightsHtml;
+
+  const ornamentPositions = [
+    [100, 390], [140, 360], [175, 320], [225, 320], [260, 360], [300, 390],
+    [140, 290], [170, 250], [200, 220], [230, 250], [260, 290],
+    [175, 180], [200, 140], [225, 180],
+  ];
+  const palette = ['#e63946', '#ffd700', '#4a90e2', '#ff69b4', '#f39c12', '#2ecc71', '#9b59b6'];
+  let ornamentsHtml = '';
+  ornamentPositions.forEach(([x, y], i) => {
+    const color = palette[i % palette.length];
+    const delay = ((i * 0.37) % 3).toFixed(2);
+    ornamentsHtml += `
+      <g class="ornament" style="animation-delay:${delay}s">
+        <circle cx="${x}" cy="${y}" r="13" fill="url(#ornamentGlow)" opacity="0.45"/>
+        <circle cx="${x}" cy="${y}" r="6.5" fill="${color}"/>
+        <circle cx="${x - 2}" cy="${y - 2}" r="2.3" fill="white" opacity="0.75"/>
+      </g>`;
+  });
+  ornaments.innerHTML = ornamentsHtml;
+}
+
+/* ОРБИТА */
+const DECORS = ['🎁','🎅','⛄','🦌','🔔','🌟','🎄','❄️','🧦','🍊','✨','🔔'];
+const ORBIT_MAX = 24;
+let orbitWishes = [];
+let rotation = 0;
+let orbitBox = { cx: 0, cy: 0, rx: 0, ry: 0 };
+let lastFrameTime = performance.now();
+let orbitPaused = false;
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+function recalcOrbit() {
+  const rect = document.getElementById('treeContainer').getBoundingClientRect();
+  orbitBox = { cx: rect.width * 0.5, cy: rect.height * 0.52, rx: rect.width * 0.44, ry: rect.height * 0.30 };
+}
+function shortestAngleDiff(from, to) {
+  let diff = to - from;
+  while (diff > Math.PI) diff -= Math.PI * 2;
+  while (diff < -Math.PI) diff += Math.PI * 2;
+  return diff;
+}
+function createOrbitEl(wish) {
+  const el = document.createElement('div');
+  el.className = 'orbit-wish';
+  el.dataset.id = wish.id;
+  const shortText = wish.text.length > 34 ? wish.text.slice(0, 31).trim() + '...' : wish.text;
+  el.innerHTML = `
+    <div class="orbit-wish-inner">
+      <div class="ow-row">
+        <span class="ow-emoji">${wish.decor || '🎁'}</span>
+        <span class="ow-name">${escapeHtml(wish.name)}</span>
+      </div>
+      <div class="ow-text">${escapeHtml(shortText)}</div>
+    </div>`;
+  el.addEventListener('click', () => showModal(wish));
+  return el;
+}
+function syncOrbit(allWishes) {
+  const container = document.getElementById('treeContainer');
+  const orbitList = allWishes.slice(0, ORBIT_MAX);
+  const newIds = new Set(orbitList.map(w => w.id));
+  orbitWishes = orbitWishes.filter(ow => {
+    if (!newIds.has(ow.id)) { ow.el.remove(); return false; }
+    return true;
+  });
+  const existingIds = new Set(orbitWishes.map(ow => ow.id));
+  orbitList.forEach((wish, i) => {
+    if (!existingIds.has(wish.id)) {
+      const el = createOrbitEl(wish);
+      container.appendChild(el);
+      const target = (i / orbitList.length) * Math.PI * 2;
+      orbitWishes.push({ id: wish.id, el, wish, currentOffset: target, targetOffset: target });
+      requestAnimationFrame(() => {
+        el.classList.add('fresh');
+        setTimeout(() => el.classList.remove('fresh'), 1300);
+      });
+    }
+  });
+  orbitWishes.forEach(ow => {
+    const idx = orbitList.findIndex(w => w.id === ow.id);
+    if (idx >= 0) ow.targetOffset = (idx / orbitList.length) * Math.PI * 2;
+  });
+}
+function orbitLoop(now) {
+  const dt = Math.min(now - lastFrameTime, 100);
+  lastFrameTime = now;
+  if (!orbitPaused) rotation += (dt / 1000) * 0.14;
+  for (const ow of orbitWishes) {
+    const diff = shortestAngleDiff(ow.currentOffset, ow.targetOffset);
+    ow.currentOffset += diff * 0.06;
+    const angle = ow.currentOffset + rotation;
+    const x = orbitBox.cx + Math.cos(angle) * orbitBox.rx;
+    const y = orbitBox.cy + Math.sin(angle) * orbitBox.ry;
+    const depth = (Math.sin(angle) + 1) / 2;
+    const scale = 0.55 + depth * 0.45;
+    ow.el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`;
+    ow.el.style.zIndex = String(Math.floor(depth * 100));
+    ow.el.style.opacity = String(0.65 + depth * 0.35);
+  }
+  requestAnimationFrame(orbitLoop);
+}
+
+/* СПИСОК */
+function formatTime(ts) {
+  const d = new Date(ts), diff = Date.now() - d.getTime();
+  if (diff < 60000) return 'только что';
+  if (diff < 3600000) return Math.floor(diff / 60000) + ' мин назад';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' ч назад';
+  return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+}
+function renderList() {
+  const list = cachedWishes;
+  const container = document.getElementById('wishes');
+  document.getElementById('totalCount').textContent = list.length;
+  if (list.length === 0) {
+    container.innerHTML = '<div class="empty"><span class="big">🎅</span>Пока нет пожеланий. Будьте первым!</div>';
+    syncOrbit([]);
+    return;
+  }
+  container.innerHTML = list.map(w => `
+    <div class="wish-card">
+      <div class="wish-header">
+        <div class="wish-author">
+          <div class="wish-name">${escapeHtml(w.name)}</div>
+          <div class="wish-city">📍 ${escapeHtml(w.city)}</div>
+        </div>
+        <div class="wish-time">${formatTime(w.ts)}</div>
+      </div>
+      <div class="wish-text">${escapeHtml(w.text)}</div>
+      <div class="wish-decor">${w.decor || '🎁'}</div>
+    </div>
+  `).join('');
+  syncOrbit(list);
+}
+
+/* МОДАЛКА */
+const modal = document.getElementById('modal');
+const modalBody = document.getElementById('modalBody');
+function showModal(wish) {
+  modalBody.innerHTML = `
+    <div class="modal-emoji">${wish.decor || '🎁'}</div>
+    <div class="modal-name">${escapeHtml(wish.name)}</div>
+    <div class="modal-city">📍 ${escapeHtml(wish.city)}</div>
+    <div class="modal-text">${escapeHtml(wish.text)}</div>`;
+  modal.classList.remove('hidden');
+  orbitPaused = true;
+}
+function hideModal() { modal.classList.add('hidden'); orbitPaused = false; }
+document.getElementById('modalClose').addEventListener('click', hideModal);
+modal.addEventListener('click', e => { if (e.target === modal) hideModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) hideModal(); });
+
+/* ФОРМА */
+const form = document.getElementById('wishForm');
+const cityInput = document.getElementById('city');
+const nameInput = document.getElementById('name');
+const wishInput = document.getElementById('wish');
+const msgBox = document.getElementById('formMessage');
+const charCount = document.getElementById('charCount');
+const charCounter = document.getElementById('charCounter');
+
+function updateCounter() {
+  const len = wishInput.value.length;
+  charCount.textContent = len;
+  charCounter.classList.toggle('warn', len > 400 && len <= 480);
+  charCounter.classList.toggle('danger', len > 480);
+}
+wishInput.addEventListener('input', updateCounter);
+function showError(text) { msgBox.textContent = text; msgBox.className = 'form-message show error'; }
+function showSuccess(text) { msgBox.textContent = text; msgBox.className = 'form-message show success'; }
+function clearMsg() { msgBox.className = 'form-message'; }
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  clearMsg();
+  const city = cityInput.value.trim(), name = nameInput.value.trim(), wish = wishInput.value.trim();
+  if (!city || city.length < 2) return showError('Укажите город (минимум 2 буквы)');
+  if (!name || name.length < 2) return showError('Укажите имя (минимум 2 буквы)');
+  if (!wish || wish.length < 5) return showError('Пожелание слишком короткое (минимум 5 символов)');
+
+  const cCity = censorField(city), cName = censorField(name), cWish = censorField(wish);
+  if (!cCity.ok) return showError('Город содержит нецензурные слова');
+  if (!cName.ok) return showError('Имя содержит нецензурные слова');
+  if (!cWish.ok) return showError('Пожелание содержит нецензурные слова — будьте вежливы!');
+  if (cWish.text.replace(/\*/g, '').trim().length < 3) return showError('Пожелание состоит из нецензурных слов. Напишите что-нибудь доброе!');
+
+  const wishObj = {
+    id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+    city: cCity.text, name: cName.text, text: cWish.text,
+    ts: Date.now(), decor: DECORS[Math.floor(Math.random() * DECORS.length)]
+  };
+
+  addWish(wishObj);
+  form.reset();
+  updateCounter();
+  if (cCity.censored || cName.censored || cWish.censored) showSuccess('Отправлено! Некоторые слова скрыты цензурой.');
+  else showSuccess('Пожелание полетело вокруг ёлки! ✨');
+  toast('Пожелание добавлено ✨');
+});
+
+/* ТОСТ, СНЕГ, СТАРТ */
+let toastTimer = null;
+function toast(text, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = text;
+  el.className = 'toast show' + (isError ? ' error' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 3000);
+}
+function createSnow() {
+  const snow = document.getElementById('snow');
+  const symbols = ['❄','❅','❆','•','*'];
+  for (let i = 0; i < 50; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.fontSize = (8 + Math.random() * 16) + 'px';
+    flake.style.animationDuration = (6 + Math.random() * 10) + 's';
+    flake.style.animationDelay = (Math.random() * 10) + 's';
+    flake.style.opacity = 0.4 + Math.random() * 0.6;
+    snow.appendChild(flake);
+  }
+}
+
+buildTreeDecor();
+createSnow();
+recalcOrbit();
+initFirebase();
+requestAnimationFrame(orbitLoop);
+
+let resizeTimer = null;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(recalcOrbit, 150); });
+</script>
+</body>
+</html>
